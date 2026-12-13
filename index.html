@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURA DEBATE | La ruota della politica</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2563eb;--ink:#101f48;--muted:#566888;--line:#dce5f6}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 19% 60%,#dfeeff,transparent 58%),linear-gradient(120deg,#f9fbff,#eff5ff);min-height:100vh}
+header,footer,.row,nav,button,.box,.badge{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{height:80px;padding:0 6%;background:#ffffffba;border-bottom:1px solid var(--line)}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{justify-content:center;border:1px solid var(--line);border-radius:13px;font-size:14px;font-weight:700;background:white;padding:12px 17px;transition:.18s}
+button:hover:enabled{transform:translateY(-2px);border-color:#90b3ff;box-shadow:0 5px 16px #27478615}
+button:disabled{opacity:.55;cursor:default}
+svg{display:block;width:21px;height:21px;flex:none}
+.brand{font:bold italic 21px Arial;letter-spacing:-.9px;padding:0;border:none;background:none;gap:0;-webkit-text-stroke:.6px}
+.brand svg{width:39px;height:39px;margin-right:10px}
+em,.accent,nav svg{color:var(--blue)}
+nav button{height:43px}
+#sound{width:43px}
+main{width:min(1150px,91%);margin:auto;min-height:calc(100svh - 148px);display:flex;justify-content:center;align-items:center;gap:6%;padding:44px 0}
+.hero{width:46%;text-align:center}
+.art,.title{width:100%;height:auto}
+.title{margin:0 auto 13px;width:97%}
+.hero p{font-size:clamp(15px,1.35vw,19px);font-weight:500;letter-spacing:-.3px}
+.art{margin:19px auto 0}
+.card,dialog{background:#ffffffed;border:1px solid white;box-shadow:0 20px 60px #204a9a13,0 3px 8px #204a9a08,inset 0 0 0 1px #e6edfb;border-radius:30px;padding:clamp(24px,3vw,42px);width:min(100%,660px);text-align:center}
+.setup{width:48%;text-align:left}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.16}
+h1{font-size:clamp(30px,4vw,48px)}
+h2{font-size:29px}
+p,small,footer{color:var(--muted)}
+small,footer,.badge{font-size:13px;font-weight:600}
+.badge{color:#2059d7;background:#edf4ff;padding:6px 12px;border-radius:30px;width:fit-content;gap:6px}
+.badge svg{width:17px}
+.head{margin-bottom:28px;display:flex;gap:14px;align-items:center}
+.head>span{padding:12px;background:#eaf2ff;color:var(--blue);border-radius:15px}
+.head svg{width:26px;height:26px}
+.head p{margin-top:4px;font-size:14px}
+label,.label{font-weight:700;font-size:15px}
+output{color:var(--blue);background:#eaf2ff;border-radius:10px;font-size:20px;min-width:42px;text-align:center;padding:3px}
+input[type=range]{appearance:none;width:100%;display:block;background:linear-gradient(to right,var(--blue) var(--pct),#e2eafa var(--pct));height:8px;margin:20px 0 10px;border-radius:8px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--blue);width:24px;height:24px;border:4px solid white;box-shadow:0 1px 7px #143f9180;border-radius:50%}
+input[type=range]::-moz-range-thumb{background:var(--blue);width:16px;height:16px;border:4px solid white;box-shadow:0 1px 7px #143f9180;border-radius:50%}
+.ticks{padding:0 6px;font-size:13px;color:#7181a0;font-weight:600}
+.ticks span{width:12px;text-align:center}
+hr{border:none;border-top:1px solid var(--line);margin:23px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.box,textarea,select{border:1px solid #d6e0f0;background:#f8faff;border-radius:13px;padding:11px;width:100%;font-size:15px}
+.box:focus-within{border-color:var(--blue)}
+.box svg{width:32px;height:32px}
+.box input{width:100%;min-width:0;background:none;border:0;outline:none;padding:0}
+::placeholder{color:#687995;opacity:1}
+.primary{border:none;background:linear-gradient(110deg,#2774ff,#2354e4);box-shadow:0 8px 18px #2563eb36;color:white;padding:17px;width:100%;font-size:17px;margin-top:26px;border-radius:15px}
+.primary svg{width:23px;height:23px}
+footer{height:68px;border-top:1px solid var(--line);padding:0 6%;font-weight:500}
+footer span{display:flex;gap:9px;align-items:center}
+footer svg{color:var(--blue);width:18px}
+dialog{color:inherit;text-align:left;width:min(92%,520px)}
+dialog p,.stage p,.stage h2,.stage h1,textarea,select{margin-top:16px}
+dialog::backdrop{background:#10204870;backdrop-filter:blur(6px)}
+.stage{overflow-wrap:anywhere}
+.stage .badge{margin:auto}
+.stage .grid>*{background:#eff5ff;padding:15px 8px;border-radius:16px;justify-content:center;flex-wrap:wrap}
+.stage .pro{color:#047857;background:#e5faf3}
+.stage .contra{color:#4338ca;background:#eeedff}
+.stage button.active{border:2px solid currentColor}
+canvas{display:block;width:min(100%,49vh);margin:auto}
+.scene{width:min(260px,78%);height:auto;color:var(--blue);margin:25px auto;animation:enter .6s ease-out,float 2s .6s ease-in-out infinite alternate}
+@keyframes enter{from{transform:scale(.3) rotate(-35deg);opacity:0}}
+@keyframes float{to{transform:translateY(-12px) rotate(5deg)}}
+.clock{font-size:68px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-4px;color:var(--blue)}
+.track{background:#e5edfc;border-radius:9px;overflow:hidden;margin-bottom:15px}
+#bar{height:8px;background:var(--blue)}
+textarea{resize:vertical;min-height:104px}
+.loss{font-size:clamp(43px,8vw,82px);color:var(--blue);animation:enter .5s}
+@media(max-width:900px){
+main{flex-direction:column;padding:30px 0;gap:18px;min-height:calc(100svh - 124px)}
+.hero,.setup{width:min(100%,540px)}
+.title{width:87%;margin-bottom:6px}.art{width:65%;margin:4px auto -5px}
+header{height:66px;padding:0 4%}.brand{font-size:17px}.brand svg{width:31px;margin-right:6px}nav button{padding:8px;font-size:12px;height:37px}#sound{width:37px}
+footer{height:58px;font-size:11px;padding:0 4%}footer span{gap:4px}
+}
+@media(max-width:500px){
+.card{padding:22px 18px;border-radius:22px}.art{width:57%}.head{margin-bottom:19px;gap:10px}.head p{font-size:12px}
+h2{font-size:23px}.hero p{font-size:13px}.grid{gap:8px}.box{padding:10px 6px;gap:5px;font-size:13px}.box svg{width:25px;height:25px}hr{margin:18px 0}.primary{margin-top:18px}nav span,footer span:last-child{display:none}footer{justify-content:center}.badge{font-size:11px;padding:5px 8px}
+}
+</style>
+<header><button class="brand" onclick="leave()" aria-label="AURA DEBATE, home"><svg viewBox="0 0 40 40"><path fill="#2563eb" d="M2 12Q2 3 12 3H28Q38 3 38 13V24Q38 33 28 33H16L7 39V32Q2 30 2 24Z"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M10 17v4m5-9v13m5-17v20m5-15v10m5-7v4"/></svg>AURA&nbsp;<em>DEBATE</em></button><nav><button id="sound" aria-label="Audio"></button><button onclick="rules.showModal()" aria-label="Come si gioca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10a3 3 0 1 1 4 2.8q-1 .4-1 2M12 16v2"/></svg><span>Come si gioca</span></button></nav></header>
+<main id="app"></main>
+<footer><span id="info"></span><span id="home"></span></footer>
+<dialog id="rules"><h2>Come si gioca</h2>
+<p><b>1. Scegli al buio.</b> Due sfidanti prendono posizioni opposte prima di girare la ruota. Ogni tema esce una sola volta nella sessione. Si discute la domanda indicata, nel rispetto delle persone.</p>
+<p><b>2. Prendi la parola.</b> A ogni round si sorteggia chi inizia. Avete 10 secondi per pensare e 30 a testa per parlare. Ogni intervento è seguito da 5 secondi di pausa.</p>
+<p><b>3. Conquista Aura.</b> Il primo round è di esposizione. Dal secondo al quarto la maggioranza dei voti vale 1000 Aura. Con voti pari nessuno segna. Vinci a 2000, altrimenti dopo il quarto round è pareggio.</p>
+<p>In solo e con giudice IA, parla o scrivi. Il riconoscimento vocale può inviare audio al servizio del browser. Il motore locale valuta pertinenza, motivazioni, esempi e confutazioni. Dal livello 8 una sconfitta in solo costa 9999 Aura.</p>
+<button class="primary" onclick="rules.close()">Ho capito</button></dialog>
+<template id="hero">
+<section class="hero">
+<svg class="title" viewBox="0 0 595 80" role="img" aria-label="AURA DEBATE"><g transform="translate(14 4) skewX(-11)" fill="#2563eb" fill-rule="evenodd">
+<path id="A" d="M0 72 17 0H44L61 72H40L38 60H23L21 72ZM26 44H35L30.5 17Z"/>
+<path d="M61 0H82V48Q82 57 89 57T96 48V0H117V49Q117 73 89 73T61 49Z"/>
+<path d="M122 0H155Q179 0 179 23Q179 38 168 43L181 72H158L148 48H143V72H122ZM143 16V33H150Q158 33 158 24T150 16Z"/>
+<use href="#A" x="179"/>
+<g fill="#102046"><path d="M259 0H286Q317 0 317 32V40Q317 72 286 72H259ZM280 17V55H285Q296 55 296 39V32Q296 17 285 17Z"/>
+<path id="E" d="M321 0H368V17H342V27H365V44H342V55H368V72H321Z"/>
+<path d="M372 0H405Q427 0 427 18Q427 30 417 34Q429 38 429 52Q429 72 406 72H372ZM393 15V28H400Q407 28 407 21T400 15ZM393 42V57H401Q408 57 408 49T400 42Z"/>
+<use href="#A" x="428"/><path d="M476 0H528V17H512V72H492V17H476Z"/><use href="#E" x="211"/></g></g></svg>
+<p>La ruota della politica, dei complotti e del costume</p>
+<svg class="art" viewBox="0 0 540 360" aria-hidden="true">
+<defs>
+<linearGradient id="metal"><stop stop-color="#173d9f"/><stop offset=".18" stop-color="#438aff"/><stop offset=".38" stop-color="#d5efff"/><stop offset=".55" stop-color="#659cff"/><stop offset=".85" stop-color="#2454c9"/><stop offset="1" stop-color="#112e74"/></linearGradient>
+<linearGradient id="blue" x2=".7" y2="1"><stop stop-color="#65b7ff"/><stop offset=".52" stop-color="#2574ff"/><stop offset="1" stop-color="#1533a7"/></linearGradient>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#709ffc"/></pattern>
+<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#122d78"/><circle cx="2" cy="2" r="1" fill="#477fe0"/></pattern>
+</defs>
+<circle cx="270" cy="191" r="164" fill="#d0e4ff"/><circle cx="270" cy="191" r="150" fill="url(#dots)" opacity=".55"/>
+<g id="left"><path d="M88 270A200 200 0 0 1 207 11M69 238A211 211 0 0 1 126 36" stroke="#90baff" stroke-width="1.5" fill="none"/>
+<path fill="url(#dots)" d="M15 130H115V270H15Z"/>
+<path fill="#4186ff" d="M28 87 76 114 44 66 93 118ZM50 208 5 238 47 222 36 246 88 209 54 220ZM172 35l23 24-11-34Z"/>
+<path fill="#2563eb" d="M111 24q0 17 16 17-16 0-16 17 0-17-16-17 16 0 16-17M59 272q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13"/>
+<ellipse cx="149" cy="327" rx="112" ry="12" fill="#a3c6ff" opacity=".55"/>
+<g stroke="#102c70" stroke-width="4" fill="url(#metal)" stroke-linejoin="round">
+<path d="M132 214H153V313H132Z"/><rect x="126" y="270" width="33" height="34" rx="6"/>
+<path d="M70 322V312Q75 296 141 296T215 312V322Q145 344 70 322Z" fill="url(#blue)"/>
+<ellipse cx="142" cy="311" rx="71" ry="14" fill="url(#metal)"/>
+<ellipse cx="142" cy="307" rx="32" ry="7" fill="#163a91"/>
+<g transform="rotate(22 142 213)">
+<path d="M80 134V161A62 62 0 0 0 204 161V134H191V161A49 49 0 0 1 93 161V134Z"/>
+<rect x="95" y="64" width="94" height="132" rx="40"/>
+<rect x="104" y="74" width="76" height="112" rx="32" fill="url(#mesh)"/>
+<path d="M104 100H180M101 116H183M101 132H183M101 148H183M106 164H178" stroke="#75a6ff" stroke-width="7"/>
+<rect x="133" y="65" width="18" height="130" rx="8"/>
+<circle cx="88" cy="147" r="13"/><circle cx="88" cy="147" r="5" fill="#102c70"/>
+<path d="M102 91Q110 69 137 69M140 76V180M107 202Q124 215 147 214" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</g></g></g>
+<use href="#left" transform="translate(540) scale(-1 1)"/>
+<g transform="rotate(-7 270 119)"><path fill="#163da6" d="M211 91Q211 65 237 65H304Q330 65 330 91V131Q330 157 304 157H281L244 181 249 157H237Q211 157 211 131Z"/>
+<path fill="url(#blue)" stroke="white" stroke-width="4" d="M210 85Q210 59 236 59H303Q329 59 329 85V125Q329 151 303 151H277L245 172 250 151H236Q210 151 210 125Z"/>
+<text x="269" y="124" text-anchor="middle" fill="white" font-family="Arial" font-size="54" font-weight="1000" font-style="italic" stroke="white" stroke-width="2">VS</text></g>
+<path stroke="#2563eb" stroke-width="6" stroke-linecap="round" d="M270 36V12M248 39 238 22M292 39 302 22"/>
+<path fill="url(#blue)" stroke="white" stroke-width="4" d="M282 180 230 251H264L246 309 310 228H276Z"/>
+</svg></section></template>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), app=$('app'),pick=a=>a[Math.floor(Math.random()*a.length)],safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+// Tema, domanda, argomenti contrapposti, illustrazione vettoriale
+const topics=`Fascismo|La scuola dovrebbe dedicare più ore allo studio del fascismo?|riconoscere i meccanismi della propaganda aiuta a difendere la democrazia|confrontare diversi autoritarismi può insegnare di più nello stesso tempo|M10 80V30L50 12 90 30V80ZM50 12V80M26 40L38 35M62 35L74 40
+Nazismo|È giusto vietare per legge la propaganda nazista?|il reclutamento organizzato mette in pericolo le minoranze|una norma troppo ampia può ostacolare documentazione e ricerca|M50 10L85 24V52Q80 78 50 91Q20 78 15 52V24ZM35 35L65 65M65 35L35 65
+Comunismo|I mezzi di produzione dovrebbero essere di proprietà collettiva?|chi lavora potrebbe decidere come distribuire gli utili|senza controlli il potere economico rischia di concentrarsi in una burocrazia|M18 82L58 34M32 34L48 16 75 40 61 54ZM18 55C52 102 105 53 64 12Q96 77 18 55
+Capitalismo|Il libero mercato favorisce l’innovazione?|la concorrenza premia chi risolve meglio un problema|un monopolio può comprare i concorrenti e bloccare nuove idee|M12 12V86H89M24 64L43 44 58 54 86 21M65 21H86V42
+Socialismo|I servizi essenziali dovrebbero essere gestiti dallo Stato?|l’accesso universale protegge anche chi vive in zone poco redditizie|un unico gestore riduce la possibilità di scegliere un servizio migliore|M12 85H88M20 70V40H80V70M40 70V40M60 70V40M10 30L50 10 90 30Z
+Anarchismo|Una comunità può organizzarsi senza un’autorità centrale?|assemblee locali possono adattare le regole ai bisogni reali|i conflitti tra comunità richiedono un arbitro riconosciuto|M50 10A40 40 0 1 1 49 10M20 90L50 8 80 90M10 60L90 50
+Dittatura|Le democrazie dovrebbero isolare le dittature?|la pressione diplomatica aumenta il costo della repressione|l’isolamento riduce i canali per negoziare la liberazione dei dissidenti|M18 83H82L74 65H26ZM31 65L40 34H60L69 65M50 10V34M40 19H60
+Femminismo|Il femminismo dovrebbe entrare nei programmi scolastici?|studiare le disparità aiuta a riconoscere gli stereotipi|un corso più ampio sui diritti può includere altre discriminazioni|M50 11A27 27 0 1 1 49 11M50 65V91M34 79H66
+Misandria|Serve una categoria specifica per la misandria nelle regole delle piattaforme?|dare un nome al fenomeno rende misurabili le segnalazioni|una tutela uniforme contro gli insulti di genere evita criteri incoerenti|M38 36A26 26 0 1 1 37 36M57 43L86 14M62 14H86V38
+Israele|L’UE dovrebbe condizionare gli accordi con Israele al rispetto dei diritti umani?|clausole verificabili danno peso agli impegni internazionali|sospendere gli scambi può penalizzare anche la società civile|M50 10L85 70H15ZM50 90L15 30H85Z
+Unione Europea|Serve un governo federale europeo?|un bilancio comune facilita le risposte alle crisi|le decisioni rischiano di allontanarsi dalle esigenze locali|M50 9L62 36 92 39 69 60 76 90 50 74 24 90 31 60 8 39 38 36Z
+NATO|La NATO dovrebbe allargarsi ancora?|le garanzie reciproche possono scoraggiare aggressioni|più impegni aumentano il rischio di coinvolgimento in conflitti regionali|M50 6L58 42 94 50 58 58 50 94 42 58 6 50 42 42ZM50 20A30 30 0 1 1 49 20
+Corsa agli armamenti|Servono nuovi accordi internazionali per limitare la spesa militare?|liberare risorse permette di finanziare sanità e istruzione|senza verifiche condivise i limiti possono essere applicati in modo diseguale|M50 10A40 40 0 1 1 49 10M50 10V90M16 71L50 45 84 71
+Élite e Nuovo Ordine Mondiale|I vertici delle élite economiche dovrebbero essere trasmessi in diretta?|la trasparenza riduce lo spazio per le teorie infondate|gli accordi reali potrebbero spostarsi in incontri informali|M50 10L93 84H7ZM28 57Q50 34 72 57Q50 80 28 57M50 55V59
+Cibo manipolato|Serve un’etichetta speciale per i cibi geneticamente modificati?|la tracciabilità rende più consapevole la scelta|una dicitura isolata può suggerire rischi non dimostrati|M50 32C4 3 8 85 40 87L50 84 60 87C92 85 96 3 50 32L43 10M51 26Q55 5 78 12Q71 28 51 26
+Scie chimiche|È utile finanziare campagne per smentire la teoria delle scie chimiche?|spiegare la condensazione rende verificabile il fenomeno|ripetere una teoria infondata può darle visibilità|M10 85L50 45M32 90L60 62M25 25L60 28 80 10Q95 6 90 20L72 40 75 75 63 57 43 37Z
+Microchip|Accetteresti un microchip sottopelle per i pagamenti?|un dispositivo sempre disponibile può essere utile a chi ha mobilità ridotta|cambiare un dispositivo compromesso diventa più complicato|M22 22H78V78H22ZM40 40H60V60H40ZM36 10V22M64 10V22M36 78V90M64 78V90M10 36H22M10 64H22M78 36H90M78 64H90
+Rettiliani|La teoria dei rettiliani è un buon esempio per insegnare il pensiero critico?|un caso assurdo facilita l’analisi delle fonti|un caso plausibile allenerebbe meglio a riconoscere inganni sottili|M8 50Q50 3 92 50Q50 97 8 50M50 27Q32 50 50 73Q68 50 50 27
+Terra Piatta|Vale la pena dibattere pubblicamente con i terrapiattisti?|esperimenti ripetibili possono convincere chi è indeciso|il confronto alla pari dà falsa credibilità a una tesi smentita|M8 40A42 16 0 1 0 92 40A42 16 0 1 0 8 40V55Q50 89 92 55V40M25 37L43 44 58 32 75 38
+Sbarco sulla Luna|Dovremmo tornare sulla Luna con equipaggi umani?|la presenza umana permette di adattare la ricerca sul posto|le sonde raccolgono dati con meno rischi e costi|M10 84Q50 64 90 84M42 75V13H79V43H42M17 53H27M22 48V58
+Piccioni spia|Andrebbe vietato usare droni camuffati da animali?|il camuffamento rende difficile riconoscere la sorveglianza|nello studio della fauna un dispositivo discreto limita il disturbo|M8 65L32 51Q18 20 24 12L55 40Q73 17 81 39L94 45 80 49Q65 86 30 69L10 80ZM69 40H70
+Niente è reale|Il dubbio radicale è utile nella vita quotidiana?|mettere in discussione le percezioni riduce gli automatismi|dubitare di ogni premessa impedisce di decidere|M26 32C26 2 77 2 77 32Q77 48 50 56V64M50 82V85
+Teoria della Simulazione|Ha senso finanziare ricerche sull’ipotesi della simulazione?|cercare previsioni verificabili può produrre nuovi strumenti matematici|senza un test che possa smentirla rimane filosofia|M15 15V40M35 15H50V40H35ZM75 15V40M12 60H27V85H12ZM50 60V85M70 60H85V85H70Z
+LGBTQ+|La scuola dovrebbe includere percorsi specifici contro il bullismo LGBTQ+?|esempi concreti aiutano a riconoscere molestie spesso ignorate|programmi trasversali possono raggiungere più studenti con le stesse ore|M8 75A42 42 0 0 1 92 75
+Esistenza di Dio|La ragione può dimostrare l’esistenza di Dio?|la ricerca di una causa prima offre un punto di partenza razionale|una causa prima non implica necessariamente una divinità personale|M50 8V92M20 36H80M15 15L25 25M85 15L75 25M12 60L21 51M88 60L79 51
+Droghe|È preferibile depenalizzare il consumo personale?|ridurre lo stigma facilita l’accesso alle cure|senza servizi adeguati il cambiamento legale da solo può essere insufficiente|M17 56L56 17A19 19 0 0 1 83 44L44 83A19 19 0 0 1 17 56ZM36 36L64 64
+Videogiochi|I videogiochi sono una forma d’arte?|le scelte del giocatore possono esprimere un’idea artistica|la sola interattività non basta a distinguere arte e passatempo|M30 25H70Q85 25 90 68Q90 90 67 63H33Q10 90 10 68Q15 25 30 25M23 44H39M31 36V52M65 47H66M74 39H75
+Scommesse|Va vietata ogni pubblicità delle scommesse?|meno esposizione limita la normalizzazione tra i giovani|la pubblicità regolata può distinguere gli operatori autorizzati|M16 16H84V84H16ZM33 33H34M66 33H67M50 50H51M33 66H34M66 66H67
+Pirateria Informatica|La pirateria digitale è giustificabile per opere fuori commercio?|le copie preservano opere che altrimenti sparirebbero|l’indisponibilità non cancella i diritti degli autori|M13 18H87V68H13ZM6 81H94M40 34L28 43 40 52M60 34L72 43 60 52
+Intelligenza Artificiale|I contenuti generati dall’IA vanno sempre etichettati?|il pubblico può valutare meglio l’origine di un contenuto|un obbligo universale è difficile da applicare a opere miste|M16 28H84V80H16ZM50 27V10M33 45V51M67 45V51M39 66H61M6 45V61M94 45V61
+Censura Social|I social dovrebbero rimuovere le notizie false?|una correzione tardiva spesso raggiunge meno persone della falsità|una rimozione errata può soffocare una notizia vera in fase di verifica|M14 15H86V68H50L26 86V68H14ZM34 30L64 55M64 30L34 55
+Alieni/Area 51|Rendere pubblici i dossier sugli UFO ridurrebbe i complotti?|dati aperti permettono verifiche indipendenti|documenti incompleti possono alimentare interpretazioni arbitrarie|M26 44A24 24 0 0 1 74 44M8 50A42 10 0 1 0 92 50A42 10 0 1 0 8 50M40 62L26 87M60 62L74 87M50 71V85
+Pena di Morte|La pena di morte va abolita ovunque?|una condanna ingiusta è irreversibile|alcuni ordinamenti attribuiscono alla pena una funzione retributiva che ritengono irrinunciabile|M50 10V85M25 85H75M12 26H88M24 26L8 60H40ZM76 26L60 60H92Z
+Sistema scolastico obsoleto|La scuola dovrebbe superare la divisione per materie?|i progetti interdisciplinari rispecchiano problemi reali|senza una progressione disciplinare si rischiano lacune di base|M6 35L50 14 94 35 50 55ZM25 46V69Q50 86 75 69V46M93 35V70
+IA a scuola|L’IA dovrebbe essere ammessa nei compiti?|un tutor immediato può chiarire errori fuori orario|delegare i passaggi difficili impedisce di allenarli|M10 18Q35 12 50 25Q65 12 90 18V78Q65 72 50 85Q35 72 10 78ZM50 25V85M22 39H35M65 39H78
+Cancel Culture|Il boicottaggio online è una forma efficace di responsabilità pubblica?|la pressione collettiva dà voce a chi non ha potere|una campagna virale può infliggere conseguenze sproporzionate|M50 10A40 40 0 1 1 49 10M22 22L78 78
+eSports alle Olimpiadi|Gli eSports meritano un posto alle Olimpiadi?|allenamento e coordinazione sono misurabili anche in digitale|le regole dipendono da aziende proprietarie dei giochi|M27 15H73V38Q73 64 50 64Q27 64 27 38ZM27 25H9Q9 50 29 50M73 25H91Q91 50 71 50M50 64V84M30 84H70
+Ossessione palestra/creatina|I fitness influencer promuovono aspettative irrealistiche?|mostrare solo risultati eccezionali altera la percezione dei progressi normali|diari di allenamento trasparenti aiutano a fissare obiettivi graduati|M8 40V60M20 26V74M32 35V65M32 50H68M68 35V65M80 26V74M92 40V60
+Guru della finanza|Serve una licenza per dare consigli finanziari online?|chi rischia i propri risparmi merita competenze verificabili|costi di accesso elevati possono escludere divulgatori indipendenti|M75 26C50 4 10 32 39 45L63 55C94 71 50 97 24 74M50 8V92
+Brainrot e TikTok|I video brevi riducono la capacità di concentrazione?|ricompense frequenti rendono meno attraenti le attività lente|chi ha già difficoltà di attenzione potrebbe preferire video brevi|M26 9H74V91H26ZM42 33L62 47 42 61ZM46 79H54
+Privacy e smartphone che ascoltano|Il microfono dovrebbe richiedere un permesso a ogni utilizzo?|un consenso puntuale limita gli accessi dimenticati|richieste continue abituano ad accettare senza leggere|M35 25A15 15 0 0 1 65 25V48A15 15 0 0 1 35 48ZM21 45A29 29 0 0 0 79 45M50 75V90M34 90H66
+Bot e lavoro dei programmatori|I bot ridurranno i posti per programmatori junior?|molti compiti di ingresso sono già automatizzabili|costi inferiori possono rendere possibili più progetti|M30 25L7 50 30 75M70 25L93 50 70 75M62 12L38 88
+Thanos e controllo demografico|È etico incentivare volontariamente famiglie meno numerose?|servizi di pianificazione familiare possono ridurre la pressione sulle risorse|incentivi economici possono diventare coercitivi per le famiglie più povere|M30 20A12 12 0 1 1 29 20M70 20A12 12 0 1 1 69 20M8 80Q8 53 30 53T52 80M52 65Q83 35 92 80
+Sogni lucidi e realtà virtuale|La realtà virtuale può aiutare ad allenare i sogni lucidi?|simulare anomalie può abituare a riconoscere un sogno|il trasferimento di una capacità dalla veglia al sonno va dimostrato|M12 26H88V70H64L50 56 36 70H12ZM25 41H36M64 41H75`.split('\n').map(s=>s.split('|'));
+const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const people=icon('M3 20v-2a6 5 0 0 1 12 0v2M9 3a4 4 0 1 0 .1 0M16 4q6 3 0 7m2 3q4 1 3 6'),arrow=icon('M4 12h16m-7-7 7 7-7 7');
+let audio=true,n=4,level=5,names=[],pool=topics.slice(),duo,judges,solo,auto,pro,topic,round,score,order,phase,rec,frame,context,live=false,logs,manual=true;
+function soundUI(){
+$('sound').innerHTML=icon('M3 9h4l5-5v16l-5-5H3Z'+(audio?'M16 9q3 3 0 6M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'));
+$('sound').title=audio?'Disattiva audio':'Attiva audio';$('sound').setAttribute('aria-label',$('sound').title)}
+$('sound').onclick=()=>{audio=!audio;soundUI();if(!audio)window.speechSynthesis?.cancel()};
+function ding(freq=660){if(!audio||!context)return;let o=context.createOscillator(),g=context.createGain();o.frequency.value=freq;g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,context.currentTime+.32);o.connect(g).connect(context.destination);o.start();o.stop(context.currentTime+.33)}
+function button(s,fn){return `<button class="primary" onclick="${fn}">${s} ${arrow}</button>`}
+function slider(id,label,v){return `<label class="row" for="${id}">${label}<output id="${id}val">${v}</output></label><input id="${id}" type="range" min="1" max="10" value="${v}" style="--pct:${(v-1)*100/9}%" oninput="slide(this)"><div class="row ticks">${Array.from({length:10},(_,i)=>'<span>'+ (i+1)+'</span>').join('')}</div>`}
+function slide(el){let v=+el.value;el.style.setProperty('--pct',(v-1)*100/9+'%');$(el.id+'val').value=v;if(el.id==='count'){n=v;fields()}else level=v}
+function avatar(i){return `<svg viewBox="0 0 36 36" style="color:${['#2563eb','#5145d8','#0284c7','#3357bb','#427ee8'][i%5]}"><circle cx="18" cy="18" r="18" fill="currentColor" opacity=".14"/><circle cx="18" cy="13" r="6" fill="currentColor"/><path d="M7 29Q7 21 18 21T29 29Q18 37 7 29" fill="currentColor"/></svg>`}
+function setup(){
+live=false;soundUI();$('info').innerHTML=icon('M12 2a10 10 0 1 0 .1 0M12 2v20M2 12h20M5 5l14 14M5 19 19 5')+pool.length+' argomenti';$('home').innerHTML=people+'1–10 giocatori';
+app.innerHTML=$('hero').innerHTML+`<section class="card setup"><div class="head"><span>${icon('M3 6h4m4 0h10M3 18h10m4 0h4M7 3v6h4V3ZM13 15v6h4v-6Z')}</span><div><h2>Nuova partita</h2><p>Configura il tuo dibattito</p></div></div>${slider('count','Numero di giocatori',n)}<hr><div id="fields"></div>${button('Inizia partita','start()')}</section>`;fields()}
+function fields(){
+$('fields').innerHTML=`<div class="row"><span class="label">${n===1?'Il tuo nome':'Partecipanti'}</span><span class="badge">${people}${n===1?'Solo vs IA':'Multiplayer'}</span></div><div class="grid" ${n===1?'style="display:block"':''}>${Array.from({length:n},(_,i)=>`<div class="box">${avatar(i)}<input maxlength="24" aria-label="Giocatore ${i+1}" placeholder="Giocatore ${i+1}" value="${safe(names[i]||'')}" oninput="names[${i}]=this.value"></div>`).join('')}</div>`+(n===1?slider('level','Difficoltà IA',level):n===2?`<label>Verdetto<select onchange="manual=this.selectedIndex===0"><option>Autogestione</option><option ${manual?'':'selected'}>Giudice IA</option></select></label>`:'')}
+function stage(html){app.innerHTML='<section class="card stage">'+html+'</section>';window.scrollTo(0,0)}
+function leave(){if(live&&!confirm('Abbandonare il match in corso?'))return;cancelAnimationFrame(frame);stopVoice();setup()}
+function start(){
+try{context??=new AudioContext();context.resume()}catch{}
+if(!pool.length)pool=topics.slice();
+live=true;solo=n===1;auto=solo||n===2&&!manual;
+let players=Array.from({length:n},(_,i)=>safe((names[i]||'').trim()||'Giocatore '+(i+1)));
+players=players.map((v,i)=>players.indexOf(v)!==players.lastIndexOf(v)||v==='IA'?v+' ('+(i+1)+')':v);
+judges=players.slice();const draw=()=>judges.splice(Math.floor(Math.random()*judges.length),1)[0];
+duo=solo?[draw(),'IA']:[draw(),draw()];score=[0,0];round=0;logs=['',''];pro=null;
+$('home').innerHTML='<button onclick="leave()">Esci dal match</button>';bet()}
+function bet(){
+stage(`<div class="badge">Scommessa al buio</div><h1>Da che parte stai?</h1><p>Scegliete le posizioni prima di scoprire il tema.</p>${duo.map((v,i)=>`<hr><h2>${v}</h2><div class="grid">${['PRO','CONTRO'].map((s,k)=>`<button class="${k?'contra':'pro'} ${pro===(i^k)?'active':''}" onclick="pro=${i^k};bet()" ${solo&&i?'disabled':''}>${s}</button>`).join('')}</div>`).join('')}<small>${solo?'IA locale · Livello '+level:judges.length?'Giuria · '+judges.join(', '):auto?'Giudice IA locale':'Autogestione'}</small>${auto?'<p><small>Parla o scrivi durante il turno. Il browser potrebbe inviare audio al servizio di trascrizione.</small></p>':''}${button('Conferma posizioni','wheel()')}`);app.querySelector('.primary').disabled=pro===null}
+function timed(seconds,next,render){
+let begin=performance.now();function tick(){let t=Math.min(1,(performance.now()-begin)/(seconds*1000));render?.(t);if(t>=1)next();else frame=requestAnimationFrame(tick)}tick()}
+function wheel(){
+stage(`<div class="badge">${pool.length} temi rimasti</div><h2>La ruota della politica</h2><svg style="margin:15px auto -9px;position:relative;width:35px;height:30px" viewBox="0 0 35 30"><path fill="#102046" stroke="white" stroke-width="2" d="M2 2H33L17 29Z"/></svg><canvas id="wheel" width="1600" height="1600"></canvas><h3 id="focus"></h3>${button('Gira la ruota','spin()')}`);
+paint(0)}
+function paint(angle){
+let c=$('wheel').getContext('2d'),step=2*Math.PI/pool.length;
+c.setTransform(1,0,0,1,800,800);c.rotate(angle-Math.PI/2-step/2);
+pool.forEach(([s],i)=>{c.beginPath();c.moveTo(0,0);c.arc(0,0,774,0,step);c.closePath();c.fillStyle=['#2563eb','#123a9a','#427ff9','#4338ca'][i%4];c.fill();c.strokeStyle='#accbff';c.lineWidth=3;c.stroke();c.save();c.rotate(step/2);c.textAlign='right';c.fillStyle='white';c.font='bold 34px system-ui';c.fillText(s,742,11,535);c.restore();c.rotate(step)});
+c.setTransform(1,0,0,1,800,800);c.beginPath();c.arc(0,0,775,0,7);c.strokeStyle='#152e69';c.lineWidth=19;c.stroke();c.beginPath();c.arc(0,0,166,0,7);c.fillStyle='white';c.fill();c.stroke();c.fillStyle='#2563eb';c.font='italic 1000 88px Arial';c.textAlign='center';c.fillText('VS',0,30);
+$('focus').textContent=pool[(Math.round(-angle/step)%pool.length+pool.length)%pool.length][0]}
+function spin(){
+app.querySelector('button').disabled=true;let i=Math.floor(Math.random()*pool.length),end=2*Math.PI*(6-i/pool.length);ding();
+timed(5,()=>{topic=pool.splice(i,1)[0];$('info').textContent=pool.length+' argomenti rimasti';ding(880);
+stage(`<div class="badge">Tema estratto</div><svg class="scene" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#eaf3ff"/><g transform="translate(10 10)" stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="${topic[4]}"/>${topic[0]==='LGBTQ+'?['#4338ca','#0284c7','#059669'].map((v,j)=>`<path stroke="${v}" d="M${16+j*8} 75a${34-j*8} ${34-j*8} 0 0 1 ${68-16*j} 0"/>`).join(''):''}</g></svg><h1>${topic[0]}</h1><p>${topic[1]}</p>`);timed(5,newRound)},t=>paint(end*(1-(1-t)**4)))}
+function scores(){return '<div class="grid">'+duo.map((v,i)=>`<div class="${pro===i?'pro':'contra'}"><small>${pro===i?'PRO':'CONTRO'}</small><h3>${v}</h3><b>${score[i]} Aura</b></div>`).join('')+'</div>'}
+function newRound(){round++;order=pick([[0,1],[1,0]]);phase=0;turn()}
+function turn(){
+stopVoice();ding(phase%2?880:520);
+let i=order[phase>2?1:0],talk=phase%2,duration=[10,30,5,30,5][phase],bot=solo&&i===1;
+stage(`<div class="badge">Round ${round}/4 · ${round===1?'Esposizione · 0 Aura':'Dibattito · 1000 Aura'}</div><h2>${topic[1]}</h2>${scores()}<h3>${talk?'Parla '+duo[i]:phase===0?'Pensate · Inizia '+duo[i]:phase===2?'Pausa · Tocca a '+duo[order[1]]:'Pausa · Fine round'}</h3><div class="clock" id="clock"></div><div class="track"><div id="bar"></div></div><div id="voice"></div>`);
+if(talk&&auto){
+if(bot){logs[i]=reply(logs[0]);$('voice').textContent=logs[i];if(audio&&window.speechSynthesis){let u=new SpeechSynthesisUtterance(logs[i]);u.lang='it-IT';u.rate=.88+level*.027;speechSynthesis.speak(u)}}
+else{logs[i]='';$('voice').innerHTML='<small id="mic">Scrivi il tuo intervento</small><textarea id="words" aria-label="Intervento" placeholder="Parla o scrivi qui…"></textarea>';$('words').oninput=()=>logs[i]=$('words').value;listen(i)}}
+timed(duration,()=>{stopVoice();if(++phase<5)turn();else verdict()},t=>{$('clock').textContent='00:'+String(Math.ceil(duration*(1-t))).padStart(2,'0');$('bar').style.width=100*(1-t)+'%'})}
+function stopVoice(){const old=rec;rec=null;old?.abort();window.speechSynthesis?.cancel()}
+function listen(i){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+let r=rec=new SR(),base=logs[i];r.lang='it-IT';r.continuous=true;r.interimResults=true;
+r.onstart=()=>{if(rec===r)$('mic').textContent='Microfono attivo · Scrivi per passare alla tastiera'};
+r.onresult=e=>{if(rec!==r)return;logs[i]=$('words').value=base+Array.from(e.results,x=>x[0].transcript).join(' ')};
+r.onerror=e=>{if(rec===r&&e.error!=='no-speech'){rec=null;$('mic').textContent='Microfono non disponibile · Scrivi qui sotto'}};
+r.onend=()=>{if(rec===r){base=logs[i]+' ';try{r.start()}catch{rec=null}}};
+$('words').onbeforeinput=()=>{stopVoice();$('mic').textContent='Modalità testo'};
+try{r.start()}catch{rec=null}}
+
+const flaws=[
+[/\b(tutti (lo )?(sanno|dicono|pensano)|la maggioranza crede|è opinione comune)/i,'Il consenso non dimostra la tesi. Quale prova rimane se togli il numero di persone convinte?'],
+[/\b(sempre|mai|nessuno|tutti|ogni volta)\b/i,'Stai generalizzando. Basta un controesempio per mettere in crisi una frase assoluta.'],
+[/\b(idiota|stupido|ignorante|cretino)\b/i,'Attaccare chi parla non confuta la sua tesi.'],
+[/\b(o sei|o accetti|unica (scelta|alternativa|soluzione))/i,'Hai escluso le altre possibilità senza spiegare perché. È un falso dilemma.'],
+[/\b(dopo che|da quando|coincide con)/i,'Una successione temporale non basta per provare un rapporto di causa ed effetto.'],
+[/\b(mio cugino|a me è successo|mia esperienza)/i,'Un aneddoto non è un campione rappresentativo. Come escludi che il tuo caso sia atipico?']];
+function reply(s){
+let mine=topic[pro===1?2:3],other=topic[pro===1?3:2],quote=s.trim().split(/\s+/).slice(0,9).join(' '),crit=flaws.find(([re])=>re.test(s))?.[1];
+if(level<=2)return 'Ehm… io, io credo che… '+mine+'. Ma forse mi sbaglio. '+(quote?'Cosa intendi con «'+quote+'»?':'');
+let lead=['','La mia posizione è semplice. ','Partiamo dal punto centrale. ','Mettiamo alla prova la tua tesi. ','Tiriamo le somme. '][round];
+if(level<=4)return lead+'Penso che '+mine+'. '+(quote?'Hai detto «'+quote+'». Puoi fare un esempio?':'');
+let response=quote?'Dici «'+quote+'». '+(level>=7&&crit?crit:pick(['Come lo dimostri in un caso concreto?','Quale dato potrebbe farti cambiare idea?','Come distingui questa ipotesi da una spiegazione alternativa?'])):'Si potrebbe obiettare che '+other+'.';
+return (level>=9?'Risparmiamoci gli slogan. ':lead)+response+' Il punto è che '+mine+'. '+(level>=8?['','Quale criterio usiamo per decidere?','Dimostra che il beneficio supera il costo.','Qual è il limite della tua proposta?','Su questo si decide il confronto.'][round]:'')}
+function merit(s){
+let tokens=v=>v.toLowerCase().match(/[a-zàèéìòù]{4,}/g)||[],words=new Set(tokens(s)),keys=new Set(tokens(topic.slice(0,4).join(' ')).map(w=>w.slice(0,5)));
+let points=Math.min(3,words.size/5)+Math.min(2,[...words].filter(w=>keys.has(w.slice(0,5))).length);
+for(let test of [/perché|poiché|infatti|quindi|dato che|perciò|perche/i,/esempio|secondo|dati|studio|\d/i,/tuttavia|invece|anche se|però|mentre|nonostante/i])if(test.test(s))points+=1.5;
+return Math.max(0,points-(flaws.some(([re])=>re.test(s))?1:0))}
+let votes;
+function verdict(){
+if(round===1){stage('<h2>Esposizione conclusa</h2>'+scores()+'<p>0 Aura · Ora si fa sul serio.</p>');timed(3,newRound);return}
+if(auto){
+let a=merit(logs[0]),b=solo?level*.8:merit(logs[1]);
+award(a===b?2:a>b?0:1,`Giudice locale · ${a.toFixed(1)} contro ${b.toFixed(1)}${solo?' (soglia IA)':''}<br>Contano pertinenza, varietà, motivazioni, esempi e obiezioni.`)}
+else{votes=[];voteScreen()}}
+function voteScreen(){
+stage(`<div class="badge">Verdetto · Round ${round}</div><h2>${judges.length?'Vota '+judges[votes.length]:'Chi ha vinto?'}</h2><p>${topic[1]}</p><div class="grid">${duo.map((v,i)=>`<button class="${i===pro?'pro':'contra'}" onclick="vote(${i})">${v} · ${i===pro?'PRO':'CONTRO'}</button>`).join('')}</div><button style="margin:auto" onclick="vote(2)">Parità</button>`)}
+function vote(i){votes.push(i);if(votes.length<judges.length)return voteScreen();let d=votes.reduce((a,x)=>a+[1,-1,0][x],0);award(!d?2:d>0?0:1,'Voti · '+[0,1].map(x=>votes.filter(y=>y===x).length).join(' a '))}
+function award(i,reason){
+if(i<2)score[i]+=1000;let won=score.includes(2000),done=won||round===4,loss=solo&&level>=8&&score[1]===2000;
+stage(`<div class="badge">${done?'Fine match':'Round '+round+' concluso'}</div><h1 ${loss?'class="loss"':''}>${loss?'−9999 AURA':won?'Vince '+duo[i]:done?'Pareggio':i===2?'Round pari':duo[i]+' +1000 Aura'}</h1>${loss?'<p>Vince l’IA al livello '+level+'</p>':''}${scores()}<small>${reason}</small>${done?button(pool.length?'Prossimo match':'Ricomincia con 44 temi','start()')+'<button style="margin:15px auto 0" onclick="setup()">Nuova partita</button>':'<p>Prossimo round tra 5 secondi</p>'}`);
+if(done)live=false;else timed(5,newRound)}
+setup();
+</script></html>
