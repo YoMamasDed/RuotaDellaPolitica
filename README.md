@@ -1,0 +1,2 @@
+# RuotaDellaPolitica
+odio i neri
